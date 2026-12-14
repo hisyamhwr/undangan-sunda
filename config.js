@@ -117,7 +117,7 @@ window.UNDANGAN = {
   alamatKado: "Jl. Cihampelas No.100, Kota Bandung 40131 (a.n. Annisa F.)",
 
   /* Musik latar: URL/path file .mp3, mis. "musik/degung.mp3". Kosongkan = tanpa musik. */
-  musik: "",
+  musik: "musik/ayun-ambing.mp3",   // Ayun Ambing (degung Sunda) — kredit di penutup; ganti dengan lagu pilihan Anda
 
   /* Jumlah orang default per undangan */
   maksTamuDefault: 2,

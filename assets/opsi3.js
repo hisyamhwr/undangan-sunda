@@ -165,6 +165,12 @@
     aksi.classList.add("aksi--kalender");
   });
 
+  /* ---------- background music: soft volume, credit shown only when a track is set ---------- */
+  const audio = $("#audio");
+  if (audio) audio.volume = .55;
+  const kr = $("#kreditMusik");
+  if (kr && C.musik && /ayun-ambing/.test(C.musik)) kr.hidden = false;
+
   /* ---------- smoother scrolling ---------- */
   // decode images off the main thread
   $$("img").forEach((img) => { img.decoding = "async"; });
