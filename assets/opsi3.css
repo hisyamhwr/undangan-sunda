@@ -517,7 +517,7 @@ form .btn-pil { justify-self: center; }
 @keyframes daun-katuhu { from { rotate: 0deg; } to { rotate: -2.5deg; } }
 .js .reveal[data-a="tumbuh"] { transform: scale(.75) translateY(20px); transition-duration: 1.8s, 2.4s; transition-timing-function: var(--mekar); }
 .js .reveal.in[data-a="tumbuh"] { opacity: 1; transform: none; }
-.bagian > :not(.daun):not(.kembang) { position: relative; z-index: 1; }
+.bagian > :not(.daun):not(.kembang):not(.orn) { position: relative; z-index: 1; }
 .daun--penutup { bottom: 40px; width: 42%; z-index: 2; }
 .daun--penutup.daun--kiri { left: -12%; }
 .daun--penutup.daun--katuhu { right: -12%; }
@@ -712,18 +712,17 @@ form .btn-pil { justify-self: center; }
 .js .hero__kanopi { opacity: 0; }
 .dibuka .hero__kanopi { animation: mekar 2.4s var(--mekar) 2.9s both, daun-katuhu 9s ease-in-out 5.3s infinite alternate; }
 
-.pohon { position: absolute; z-index: 2; overflow: visible;
-  -webkit-mask-image: linear-gradient(to top, transparent 4%, #000 40%); mask-image: linear-gradient(to top, transparent 4%, #000 40%); }
-.pohon--1 { left: -7%; bottom: 20%; width: 30%; }
-.pohon--2 { left: 15%; bottom: 27%; width: 17%; opacity: .75; }
-.pohon--3 { right: -6%; bottom: 22%; width: 28%; }
-.pohon--4 { right: 17%; bottom: 29%; width: 15%; opacity: .7; }
+.pohon { position: absolute; z-index: 2; height: auto; pointer-events: none; user-select: none; transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 16%); mask-image: linear-gradient(to top, transparent 0, #000 16%); }
+.pohon--1 { left: -4%; bottom: 20%; width: 27%; }
+.pohon--2 { left: 18%; bottom: 25%; width: 15%; }
+.pohon--3 { right: -4%; bottom: 21%; width: 26%; }
+.pohon--4 { right: 18%; bottom: 26%; width: 14%; }
 .js .pohon { opacity: 0; }
-.dibuka .pohon { translate: 0 26px; animation: naek 2.4s var(--halus) .7s forwards; }
-.dibuka .pohon--2 { animation-name: naek-75; }
-.dibuka .pohon--4 { animation-name: naek-70; }
-@keyframes naek-75 { to { opacity: .75; translate: 0 0; } }
-@keyframes naek-70 { to { opacity: .7; translate: 0 0; } }
+.dibuka .pohon { translate: 0 26px; animation: naek 2.4s var(--halus) .7s forwards, pohon-goyang 9s ease-in-out 3.2s infinite alternate; }
+.dibuka .pohon--2, .dibuka .pohon--4 { animation: naek-80 2.4s var(--halus) .9s forwards, pohon-goyang 11s ease-in-out 3.4s infinite alternate; }
+@keyframes naek-80 { to { opacity: .8; translate: 0 0; } }
+@keyframes pohon-goyang { from { rotate: -1.2deg; } to { rotate: 1.4deg; } }
 
 
 /* ---------- location: simple frame, full address, map pin ---------- */
@@ -734,6 +733,37 @@ form .btn-pil { justify-self: center; }
 .lokasi .alamat { max-width: none; margin: 0 auto .8rem !important; line-height: 1.55; }
 .lokasi__btn svg { width: 16px; height: 16px; }
 .aksi--kalender { margin-top: .2rem; }
+
+
+/* =============================================================
+   Ornamen paket "ornamen-claude" (seri stroberi: hijau matcha + merah stroberi).
+   Lebar dikunci, tinggi otomatis (tidak pernah dilar); posisi di sisi = absolut di
+   belakang teks, di tengah = blok biasa di alur halaman.
+   ============================================================= */
+.orn { position: absolute; z-index: 0; height: auto; pointer-events: none; user-select: none; }
+.orn-blok { display: block; height: auto; margin: 0 auto; pointer-events: none; user-select: none; }
+.orn-blok--merpati { width: 54%; max-width: 250px; margin-bottom: -22px; }
+.orn-blok--garland { width: 94%; max-width: 420px; margin-top: -30px; margin-bottom: -4px; }
+.orn-blok--vine { width: 64%; max-width: 290px; margin-top: -16px; margin-bottom: 8px; }
+.orn-blok--pisah { margin-top: 28px; margin-bottom: -26px; }
+.orn-blok--merpati-kecil { width: 50%; max-width: 230px; margin-top: -4px; margin-bottom: 20px; }
+.orn--gugus-kiri { left: -7%; width: 31%; max-width: 150px; }
+.orn--gugus-kanan { right: -7%; width: 31%; max-width: 150px; }
+.orn--bunga-kanan { right: -7%; width: 28%; max-width: 150px; }
+.orn--kupu-kanan { right: 2%; top: 3%; width: 21%; max-width: 100px; z-index: 2; }
+.orn--melayang { transform-origin: 50% 60%; animation: melayang 5.5s ease-in-out infinite alternate; }
+@keyframes melayang { from { translate: 0 0; rotate: -5deg; } to { translate: -9px -11px; rotate: 6deg; } }
+.orn--pohon-p { z-index: 1; bottom: 58px; width: 28%; max-width: 130px; transform-origin: 50% 100%; animation: pohon-goyang 10s ease-in-out infinite alternate;
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 16%); mask-image: linear-gradient(to top, transparent 0, #000 16%); }
+.orn--pohon-p1 { left: -3%; }
+.orn--pohon-p2 { right: -3%; }
+.penutup__pendopo { z-index: 2; }
+.penutup__gunung { z-index: 0; }
+
+/* top of each event card: masjid (akad) / lantern (resepsi) instead of the small sprig */
+.orn-kartu { position: absolute; z-index: 2; top: calc(var(--bw) * .06); left: 50%; width: 31%; max-width: 130px; margin-left: -15.5%; height: auto; pointer-events: none; user-select: none; }
+.kartu-acara.ada-orn { padding-top: calc(var(--bw) * .37); }
+.orn-kartu ~ .kalender .kalender__kembang { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }

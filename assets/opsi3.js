@@ -144,6 +144,14 @@
   });
 
 
+  /* ---------- event cards: masjid for the first (akad), lantern for the next ---------- */
+  const ORN_ACARA = ["masjid-strawberry-kiri", "lentera-strawberry-kiri"];
+  $$(".kartu-acara").forEach((k, i) => {
+    const o = new Image(); o.className = "orn-kartu"; o.alt = ""; o.setAttribute("aria-hidden", "true");
+    o.decoding = "async"; o.loading = "lazy"; o.src = "assets/img/orn/" + ORN_ACARA[i % ORN_ACARA.length] + ".webp";
+    k.classList.add("ada-orn"); k.prepend(o);
+  });
+
   /* ---------- location: full address + map pin in a simple frame ----------
      app.js renders venue, address and the buttons; here they are regrouped. */
   $$(".kartu-acara").forEach((k) => {
