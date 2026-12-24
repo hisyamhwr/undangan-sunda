@@ -736,12 +736,13 @@ form .btn-pil { justify-self: center; }
    taken from the couple's own cover mockup. Files: img/taman/.
    ============================================================= */
 .tm { display: block; height: auto; pointer-events: none; user-select: none; }
-.latar { background: #dfeadd url("img/taman/latar.webp") center / cover no-repeat; }
-.panel { background: #eef3e8 url("img/taman/latar.webp") center / cover; }
+/* clean page background: ivory easing into the faintest mint */
+.latar { background: linear-gradient(#fcfbf5, #f1f6ec); }
+.panel { background: linear-gradient(#fcfbf5, #f1f6ec); }
 
 /* cover: the mockup's own plate; text sits in its opening */
 .sampul__hareup { background: #cfe0d2 url("img/taman/sampul.webp") center / cover no-repeat; }
-.sampul__tukang { background: #dfeadd url("img/taman/latar.webp") center / cover; }
+.sampul__tukang { background: linear-gradient(#fcfbf5, #f1f6ec); }
 .sampul__isi { border: 0; border-image: none; width: min(72vw, 300px); padding: 0; translate: 0 -1vh; }
 .sampul .polaroid--sampul { width: min(30vw, 15vh, 130px); margin: 20px auto 14px; }
 .sampul .polaroid--sampul .tulisan { display: none; }
@@ -752,7 +753,7 @@ form .btn-pil { justify-self: center; }
 .sampul .kahatur__nami { font-size: 1.15rem; }
 .sampul .demo-note { display: none; }
 @media (min-aspect-ratio: 7/10) { /* wide screens: show the whole plate, melting into mint */
-  .sampul__hareup { background: #cfe0d2 url("img/taman/latar.webp") center 20% / cover; }
+  .sampul__hareup { background: linear-gradient(#d3e4d7, #dbe9dc); }
   .sampul__hareup::before { content: ""; position: absolute; inset: 0; background: url("img/taman/sampul.webp") center / auto 100% no-repeat;
     left: 50%; right: auto; width: 56.25vh; translate: -50% 0;
     -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); }
@@ -790,6 +791,7 @@ form .btn-pil { justify-self: center; }
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%); mask-image: linear-gradient(to bottom, transparent, #000 14%); }
 .tm-sisi--kiri { left: -7%; top: 6%; }
 .tm-sisi--kanan { right: -7%; top: 48%; }
+#rsvp .tm-sisi--kiri { top: 17%; }
 .tm-topper { position: relative; z-index: 2; width: 92%; max-width: 380px; margin: 0 auto -14%; }
 .tm-merak { position: relative; z-index: 1; width: 62%; max-width: 270px; margin: 0 auto 10px; }
 .tm-garland-akhir { position: absolute; z-index: 3; left: 50%; bottom: 66px; width: 108%; max-width: none; margin-left: -54%; }
