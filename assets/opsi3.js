@@ -113,30 +113,13 @@
      beats its two wings separately. Butterflies flutter near the flowers. */
   const NS = "http://www.w3.org/2000/svg";
   const svg = (vb, html) => { const e = document.createElementNS(NS, "svg"); e.setAttribute("viewBox", vb); e.innerHTML = html; return e; };
-  const MANUK = '<path d="M0 7 C4 1 8 1 10 6 C12 1 16 1 20 7 C16 4.5 12 5 10 8.5 C8 5 4 4.5 0 7Z" fill="currentColor"/>';
-  $$(".manuk-manuk").forEach((box, j) => {
-    const n = box.classList.contains("manuk-manuk--penutup") ? 4 : 7;
-    for (let i = 0; i < n; i++) {
-      const m = document.createElement("i"); m.className = "manuk";
-      m.style.top = (8 + ((i * 23 + j * 11) % 70)) + "%";
-      m.style.setProperty("--sz", (0.55 + ((i * 7) % 6) / 10).toFixed(2));
-      m.style.setProperty("--dur", (17 + ((i * 5) % 9)) + "s");
-      m.style.setProperty("--tunda-hiber", (-(i * 2.6 + j * 3)).toFixed(1) + "s");
-      m.style.setProperty("--kepak", (0.34 + ((i * 3) % 4) / 25).toFixed(2) + "s");
-      m.style.setProperty("--ombak", (2.6 + (i % 3) * .7).toFixed(1) + "s");
-      if (i % 3 === 2) m.classList.add("manuk--balik");      // a few fly the other way
-      const w = document.createElement("span"); w.className = "manuk__ombak";
-      w.appendChild(svg("0 0 20 10", MANUK));
-      m.appendChild(w); box.appendChild(m);
-    }
-  });
   const KUKUPU = '<path class="kukupu__jangjang" d="M0 0 C-6 -9 -14 -8 -12 -1 C-11 3 -5 3 0 0Z M0 0 C-5 3 -10 7 -7 10 C-4 11 -1 6 0 0Z" fill="url(#kkp)"/>' +
     '<path class="kukupu__jangjang" d="M0 0 C6 -9 14 -8 12 -1 C11 3 5 3 0 0Z M0 0 C5 3 10 7 7 10 C4 11 1 6 0 0Z" fill="url(#kkp)"/>' +
     '<path d="M0 -3 L0 6" stroke="#3f5131" stroke-width="1.3" stroke-linecap="round"/>' +
     '<path d="M0 -3 C-1 -6 -3 -7 -4 -8 M0 -3 C1 -6 3 -7 4 -8" stroke="#3f5131" stroke-width=".6" fill="none"/>';
   const GRAD = '<defs><linearGradient id="kkp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbc4cd"/><stop offset="1" stop-color="#d4425b"/></linearGradient></defs>';
   $$(".kukupu-kukupu").forEach((box) => {
-    [{ x: 70, y: 34, d: 0 }, { x: 18, y: 62, d: -4 }, { x: 80, y: 70, d: -8 }].forEach((k, i) => {
+    [{ x: 66, y: 24, d: 0 }, { x: 18, y: 62, d: -4 }, { x: 80, y: 70, d: -8 }].forEach((k, i) => {
       const b = document.createElement("i"); b.className = "kukupu kukupu--" + (i + 1);
       b.style.left = k.x + "%"; b.style.top = k.y + "%"; b.style.animationDelay = k.d + "s";
       b.appendChild(svg("-14 -10 28 22", (i ? "" : GRAD) + KUKUPU)); box.appendChild(b);
