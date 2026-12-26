@@ -841,6 +841,21 @@ form .btn-pil { justify-self: center; }
 @keyframes burung-balik { 0% { opacity: 0; transform: translate(480px, 40vh) scaleX(-1); } 5% { opacity: 1; } 30% { transform: translate(260px, 48vh) scaleX(-1); } 50% { transform: translate(130px, 41vh) scaleX(-1); } 65% { opacity: 1; } 75% { opacity: 0; transform: translate(-60px, 47vh) scaleX(-1); } 100% { opacity: 0; transform: translate(-60px, 47vh) scaleX(-1); } }
 .hero.jeda .kh *, .sampul.is-open .kh-burung i { animation-play-state: paused; }
 
+/* the components' own backgrounds run through the whole page: patterned paper
+   behind every section, painted sky and hills behind the closing and desktop panel */
+.latar { background: #e4f0df url("img/kastil/motif-lembut.webp") center top / 330px; will-change: transform; }
+.panel { background: #dfeedd url("img/kastil/langit.webp") center bottom / cover; }
+.panel .panel__isi { margin-top: 9vh; } .panel__kastil { width: min(27%, 25vh); bottom: 24vh; } .panel .tm-garland-panel { width: min(92%, 88vh); } .panel__bukit { position: absolute; z-index: 2; left: 50%; bottom: 0; width: min(80%, 72vh); translate: -50% 0; max-width: none; -webkit-mask-image: linear-gradient(to top, transparent, #000 18%); mask-image: linear-gradient(to top, transparent, #000 18%); }
+.panel__sudut { position: absolute; z-index: 2; top: -6px; height: 78vh; width: auto; max-width: none; } .panel__sudut--kiri { left: -3%; } .panel__sudut--kanan { right: -3%; }
+.mp__teks { position: relative; isolation: isolate; } .bagian .acara__kastil { width: 62%; max-width: 270px; margin: 0 auto 14px; -webkit-mask-image: none; mask-image: none; }
+/* bare text gets a soft cream glow, so the pattern never competes with it */
+.bagian > .skrip::before, .bagian > .judul-kecil::before, .bagian > .teks::before, .mp__teks::before {
+  content: ""; position: absolute; z-index: -1; inset: -26px -14px; pointer-events: none; background: radial-gradient(closest-side, rgba(253, 251, 243, .96), rgba(253, 251, 243, .8) 55%, rgba(253, 251, 243, 0)); }
+.penutup { padding-bottom: 0; isolation: isolate; }
+.penutup::before { content: ""; position: absolute; z-index: -2; inset: 0; background: url("img/kastil/langit.webp") center bottom / cover; -webkit-mask-image: linear-gradient(transparent, #000 160px); mask-image: linear-gradient(transparent, #000 160px); }
+.penutup__taman { position: relative; height: calc(min(100vw, var(--lebar)) * 1.12 + 70px); margin: 0 -22px; }
+.penutup__taman img { position: absolute; max-width: none; } .pt-kastil { left: 25%; width: 50%; bottom: calc(min(100vw, var(--lebar)) * .47 + 70px); } .pt-bukit { left: -6%; width: 112%; bottom: 40px; } .pt-garland { left: -5%; width: 110%; bottom: 40px; }
+
 /* "Reduce Motion" phones: nothing zooms, flips or slides; soft fades and a gentle sway remain */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
