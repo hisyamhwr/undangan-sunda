@@ -107,4 +107,38 @@ form .btn-pil { justify-self: center; } .pesen--salah { margin: 0; color: #a3302
 .js .hero-a, .js .oval__bingkai { opacity: 0; } .dibuka .hero-a { opacity: 1; animation: asup 1.4s var(--halus) var(--t) both; } .dibuka .oval__bingkai { opacity: 1; animation: asup 1.8s var(--halus) .5s both; }
 .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 1.2s var(--halus) var(--tunda, 0s), transform 1.4s var(--halus) var(--tunda, 0s); } .js .reveal.in { opacity: 1; transform: none; }
 .jeda * { animation-play-state: paused !important; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; } }
+/* plants along both sides: the holder slides in once, the picture sways for good */
+.tanaman { position: absolute; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.3s var(--halus), transform 1.9s var(--halus); }
+/* start partly in view: a holder parked fully outside is never seen by the observer */
+.tanaman--kiri { left: 0; transform-origin: 0 20%; transform: translateX(var(--luar)) scale(.82); } .tanaman--kanan { right: 0; transform-origin: 100% 20%; transform: translateX(calc(var(--luar) * -1)) scale(.82); }
+.tanaman.in { opacity: 1; } .tanaman--kiri.in { transform: translateX(var(--luar)); } .tanaman--kanan.in { transform: translateX(calc(var(--luar) * -1)); }
+.tanaman--kartu { z-index: 2; }
+.tanaman img { width: 100%; transform-origin: 50% 0; animation: goyang var(--lama) ease-in-out var(--mulai) infinite alternate; }
+.tanaman--kanan img { animation-name: goyang-kanan; }
+@keyframes goyang { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+@keyframes goyang-kanan { from { transform: rotate(5deg) scaleX(-1); } to { transform: rotate(-6deg) scaleX(-1); } }
+.tanaman.diam img { animation-play-state: paused; }
+.kutipan p { max-width: 25ch; margin-inline: auto; } .penutup > .teks { max-width: 27ch; } .cerita__isi { max-width: 27ch; } .mp .teks { max-width: 27ch; }
+/* card corners rock, frames float */
+.kapsul__bingkai { transform-origin: 50% 40%; } .kartu-acara::before { transform-origin: 10% 10%; animation: goyang 6s ease-in-out infinite alternate; } .kartu-acara:nth-child(even)::before { transform-origin: 90% 10%; }
+.dibuka .oval { animation: ngambang 5s ease-in-out 2.4s infinite alternate; } .sampul .kapsul { animation: ngambang 5s ease-in-out infinite alternate; } @keyframes ngambang { to { transform: translateY(-9px); } }
+.sampul .btn-pil { animation: denyut2 1.5s ease-in-out infinite alternate; } @keyframes denyut2 { to { transform: scale(1.045); } }
+/* petals & butterflies: a window that follows the screen, above the cover too */
+.udara { position: fixed; z-index: 55; top: 0; bottom: 0; width: var(--w); overflow: hidden; pointer-events: none; }
+.kelopak { position: absolute; top: -24px; width: 14px; height: 11px; border-radius: 90% 10% 90% 20%; background: linear-gradient(135deg, #e6bcc0, #a8646f); animation: gugur 11s linear infinite; } .kelopak--1 { width: 11px; height: 9px; background: linear-gradient(135deg, #fffaf0, #e2c9b4); animation-name: gugur-b; } .kelopak--2 { width: 10px; height: 13px; background: linear-gradient(135deg, #b9bf93, #7f8759); }
+@keyframes gugur { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 8%, 88% { opacity: .9; } 50% { transform: translate(46px, 52vh) rotate(210deg); } 100% { opacity: 0; transform: translate(-22px, 106vh) rotate(430deg); } }
+@keyframes gugur-b { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 8%, 88% { opacity: .95; } 50% { transform: translate(-42px, 52vh) rotate(-190deg); } 100% { opacity: 0; transform: translate(26px, 106vh) rotate(-400deg); } }
+.kupu { position: absolute; left: 0; top: 0; width: 34px; opacity: 0; } .kupu img { animation: kepak .38s ease-in-out infinite alternate; } @keyframes kepak { to { transform: scaleX(.35); } }
+.hidup .kupu--1 { animation: jalan-1 19s ease-in-out infinite; } .hidup .kupu--2 { width: 26px; animation: jalan-2 24s ease-in-out 6s infinite; }
+@keyframes jalan-1 { 0% { opacity: 0; transform: translate(-40px, 70vh) rotate(20deg); } 8%, 92% { opacity: 1; } 30% { transform: translate(70px, 42vh) rotate(-14deg); } 55% { transform: translate(24px, 20vh) rotate(16deg); } 78% { transform: translate(230px, 30vh) rotate(24deg); } 100% { opacity: 0; transform: translate(500px, 8vh) rotate(10deg); } }
+@keyframes jalan-2 { 0% { opacity: 0; transform: translate(500px, 24vh) rotate(-20deg); } 8%, 92% { opacity: 1; } 35% { transform: translate(290px, 50vh) rotate(12deg); } 65% { transform: translate(320px, 70vh) rotate(-16deg); } 100% { opacity: 0; transform: translate(-50px, 46vh) rotate(-24deg); } }
+/* livelier entrances */
+.js .kapsul.reveal { transform: scale(.8); } .js .judul.reveal { transform: translateY(30px) scale(.92); } .js .cerita__item.reveal { transform: translateX(-46px); } .js .cerita__item--katuhu.reveal { transform: translateX(46px); } .js .kartu-acara.reveal { transform: translateY(60px) scale(.95); } .js .garland.reveal { transform: scale(.6); }
+.js .reveal.reveal.in { transform: none; }
+/* people who ask for less motion still get soft fades, nothing that moves */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; }
+  .js .reveal.reveal.reveal, .tanaman { transform: none; transition: opacity 1.2s ease; }
+  .tanaman--kiri { transform: translateX(var(--luar)); } .tanaman--kanan { transform: translateX(calc(var(--luar) * -1)); } .tanaman--kanan img { transform: scaleX(-1); }
+}
