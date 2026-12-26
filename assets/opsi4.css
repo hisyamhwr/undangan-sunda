@@ -135,10 +135,12 @@ form .btn-pil { justify-self: center; } .pesen--salah { margin: 0; color: #a3302
 /* livelier entrances */
 .js .kapsul.reveal { transform: scale(.8); } .js .judul.reveal { transform: translateY(30px) scale(.92); } .js .cerita__item.reveal { transform: translateX(-46px); } .js .cerita__item--katuhu.reveal { transform: translateX(46px); } .js .kartu-acara.reveal { transform: translateY(60px) scale(.95); } .js .garland.reveal { transform: scale(.6); }
 .js .reveal.reveal.in { transform: none; }
-/* people who ask for less motion still get soft fades, nothing that moves */
+/* "Reduce Motion" phones: nothing zooms or slides; soft fades, a gentle sway and petals remain */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; }
-  .js .reveal.reveal.reveal, .tanaman { transform: none; transition: opacity 1.2s ease; }
-  .tanaman--kiri { transform: translateX(var(--luar)); } .tanaman--kanan { transform: translateX(calc(var(--luar) * -1)); } .tanaman--kanan img { transform: scaleX(-1); }
+  .sampul { transition: opacity 1s ease; } .sampul.is-open { transform: none; }
+  .js .reveal.reveal.reveal { transform: none; transition: opacity 1.2s ease var(--tunda, 0s); }
+  .tanaman--kiri { transform: translateX(var(--luar)); } .tanaman--kanan { transform: translateX(calc(var(--luar) * -1)); }
+  .lembar-foto, .lembar-foto.dibalik { transform: none; transition: opacity .8s ease; }
+  @keyframes asup { from { opacity: 0; } to { opacity: 1; } }
 }

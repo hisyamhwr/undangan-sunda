@@ -787,11 +787,6 @@ form .btn-pil { justify-self: center; }
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%); mask-image: linear-gradient(to bottom, transparent, #000 9%); }
 .tm-gugus--kiri { left: -5%; transform-origin: 0 0; }
 .tm-gugus--kanan { right: -5%; scale: -1 1; }
-.tm-sisi { position: absolute; z-index: 0; width: 27%; max-width: 124px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%); mask-image: linear-gradient(to bottom, transparent, #000 14%); }
-.tm-sisi--kiri { left: -7%; top: 6%; }
-.tm-sisi--kanan { right: -7%; top: 48%; }
-#rsvp .tm-sisi--kiri { top: 17%; }
 .tm-topper { position: relative; z-index: 2; width: 92%; max-width: 380px; margin: 0 auto -14%; }
 .tm-merak { position: relative; z-index: 1; width: 62%; max-width: 270px; margin: 0 auto 10px; }
 .tm-garland-akhir { position: absolute; z-index: 3; left: 50%; bottom: 66px; width: 108%; max-width: none; margin-left: -54%; }
@@ -818,9 +813,33 @@ form .btn-pil { justify-self: center; }
 .panel .tm-gugus--kiri, .panel .tm-gugus--kanan { left: 0; } .panel .tm-gugus--kanan { left: auto; right: 0; }
 .tm-garland-panel { position: absolute; z-index: 2; bottom: -14px; left: 50%; width: min(100%, 900px); translate: -50% 0; }
 
+/* plants along both sides grow in from the edge, then keep swaying */
+.tanaman { position: absolute; z-index: -1; height: auto; pointer-events: none; opacity: 0; transition: opacity 1.3s var(--halus), transform 1.9s var(--halus); }
+.tanaman--kiri { left: 0; transform-origin: 0 20%; transform: translateX(var(--luar)) scale(.82); } .tanaman--kanan { right: 0; transform-origin: 100% 20%; transform: translateX(calc(var(--luar) * -1)) scale(.82); }
+.tanaman.in { opacity: 1; } .tanaman--kiri.in { transform: translateX(var(--luar)); } .tanaman--kanan.in { transform: translateX(calc(var(--luar) * -1)); }
+.tanaman img { width: 100%; transform-origin: 0 0; animation: goyang var(--lama) ease-in-out var(--mulai) infinite alternate; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
+.tanaman--kanan img { transform-origin: 50% 0; animation-name: goyang-kanan; }
+.tanaman.diam img { animation-play-state: paused; }
+@keyframes goyang { from { transform: rotate(-2.5deg); } to { transform: rotate(4deg); } }
+@keyframes goyang-kanan { from { transform: rotate(2.5deg) scaleX(-1); } to { transform: rotate(-4deg) scaleX(-1); } }
+.bagian { isolation: isolate; }
+.tm-gugus, .tm-topper, .tm-merak { animation: ayun-tm 5.5s ease-in-out infinite alternate; } .tm-gugus--kanan { animation-direction: alternate-reverse; } .tm-topper { transform-origin: 50% 0; }
+@keyframes ayun-tm { from { rotate: -2.4deg; } to { rotate: 2.6deg; } }
+.dibuka .tm-hero-gugus { animation: mekar 2.4s var(--mekar) 2.2s both, ayun-tm 5.5s ease-in-out 4.6s infinite alternate; }
+.dibuka .tm-hero-pohon { animation: taman-pudar 2.2s var(--halus) .3s forwards, ayun-tm 8s ease-in-out 2.5s infinite alternate; }
+
+/* "Reduce Motion" phones: nothing zooms, flips or slides; soft fades and a gentle sway remain */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
-  .kelopak-kelopak, .manuk-manuk, .kukupu-kukupu { display: none; }
+  html { scroll-behavior: auto; }
+  .dibuka .hero__kastil { animation-delay: .05s; } .dibuka .pigura::before { animation-delay: .1s; } .dibuka .hero-a { animation-delay: calc(var(--t) - .9s); }
+  .sampul__buku { transition: opacity 1s ease; } .sampul.is-open .sampul__buku { transform: none; opacity: 0; }
+  .js .reveal.reveal.reveal, .js .lembar.lembar.lembar { transform: none; transition: opacity 1.2s ease var(--tunda, 0s); }
+  .tanaman--kiri { transform: translateX(var(--luar)); } .tanaman--kanan { transform: translateX(calc(var(--luar) * -1)); }
+  .lembar-foto, .lembar-foto.dibalik { transform: none; transition: opacity .8s ease; }
+  @keyframes naek { from { opacity: 0; translate: 0 0; scale: 1; } to { opacity: 1; translate: 0 0; scale: 1; } }
+  @keyframes nami-asup { from { opacity: 0; } to { opacity: 1; } } @keyframes pigura-asup { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes muncul { from { opacity: 0; translate: 0 0; } to { opacity: 1; translate: 0 0; } } @keyframes tempel { from { opacity: 0; translate: 0 0; scale: 1; } to { opacity: 1; translate: 0 0; scale: 1; } }
+  @keyframes cincin-turun { from { opacity: 0; } to { opacity: 1; } } @keyframes mekar { from { opacity: 0; } to { opacity: 1; } } @keyframes taman-pudar { from { opacity: 0; } to { opacity: 1; } }
 }
 @media (max-width: 360px) {
   .bagian { padding-left: 16px; padding-right: 16px; }

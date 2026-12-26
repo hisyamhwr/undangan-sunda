@@ -96,7 +96,7 @@
 
   /* ---------- falling petals ---------- */
   const kotak = $("#kelopak");
-  if (kotak && !reduce) {
+  if (kotak) {
     for (let i = 0; i < 10; i++) {
       const k = document.createElement("i"); k.className = "kelopak";
       k.style.left = ((i * 37) % 100) + "%";
@@ -175,7 +175,7 @@
     const sibs = Array.from(el.parentElement.children).filter((c) => c.classList.contains("reveal"));
     const i = sibs.indexOf(el); if (i > 0) el.style.setProperty("--tunda", Math.min(i * .18, .9) + "s");
   });
-  if (reduce || !("IntersectionObserver" in window)) watched.forEach((el) => el.classList.add("in"));
+  if (!("IntersectionObserver" in window)) watched.forEach((el) => el.classList.add("in"));
   else {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
