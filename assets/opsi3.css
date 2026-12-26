@@ -740,48 +740,6 @@ form .btn-pil { justify-self: center; }
 .latar { background: linear-gradient(#fcfbf5, #f1f6ec); }
 .panel { background: linear-gradient(#fcfbf5, #f1f6ec); }
 
-/* cover: the mockup's own plate; text sits in its opening */
-.sampul__hareup { background: #cfe0d2 url("img/taman/sampul.webp") center / cover no-repeat; }
-.sampul__tukang { background: linear-gradient(#fcfbf5, #f1f6ec); }
-.sampul__isi { border: 0; border-image: none; width: min(72vw, 300px); padding: 0; translate: 0 -1vh; }
-.sampul .polaroid--sampul { width: min(30vw, 15vh, 130px); margin: 20px auto 14px; }
-.sampul .polaroid--sampul .tulisan { display: none; }
-.sampul .polaroid--sampul .selotip { width: 58px; height: 20px; top: -10px; }
-.sampul .skrip--sampul { font-size: min(9vw, 5vh, 2.5rem); }
-.sampul .sampul__tgl { font-size: .92rem; margin: .1rem 0 .7rem; }
-.sampul .kahatur { background: none; border: 0; padding: 0; margin-bottom: .8rem; }
-.sampul .kahatur__nami { font-size: 1.15rem; }
-.sampul .demo-note { display: none; }
-@media (min-aspect-ratio: 7/10) { /* wide screens: show the whole plate, melting into mint */
-  .sampul__hareup { background: linear-gradient(#d3e4d7, #dbe9dc); }
-  .sampul__hareup::before { content: ""; position: absolute; inset: 0; background: url("img/taman/sampul.webp") center / auto 100% no-repeat;
-    left: 50%; right: auto; width: 56.25vh; translate: -50% 0;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); }
-  .sampul__isi { width: min(37vh, 300px); }
-}
-
-/* opening page */
-.tm-hero-pohon { position: absolute; z-index: 2; top: -6px; width: 40%; max-width: 190px; }
-.tm-hero-pohon--kiri { left: -9%; transform-origin: 0 0; }
-.tm-hero-pohon--kanan { right: -9%; transform-origin: 100% 0; }
-.tm-hero-gugus { position: absolute; z-index: 4; top: -4px; width: 37%; max-width: 170px; }
-.tm-hero-gugus--kiri { left: -5%; transform-origin: 0 0; }
-.tm-hero-gugus--kanan { right: -5%; transform: scaleX(-1); }
-.tm-hero-bawah { position: absolute; z-index: 5; bottom: 34px; width: 36%; max-width: 165px; transform: scaleY(-1); }
-.tm-hero-bawah--kiri { left: -4%; }
-.tm-hero-bawah--kanan { right: -4%; transform: scale(-1, -1); }
-.js .tm-hero-pohon, .js .tm-hero-gugus, .js .tm-hero-bawah, .js .tm-burung { opacity: 0; }
-.dibuka .tm-hero-pohon { animation: taman-pudar 2.4s var(--halus) .7s forwards; }
-.dibuka .tm-hero-gugus { animation: mekar 2.4s var(--mekar) 2.6s both; }
-.dibuka .tm-hero-bawah { animation: mekar 2.4s var(--mekar) 3s both; }
-@keyframes taman-pudar { from { opacity: 0; translate: 0 -18px; } to { opacity: 1; translate: 0 0; } }
-.tm-burung { position: absolute; z-index: 3; left: 0; width: 21%; max-width: 92px; }
-.tm-burung--1 { top: 57%; }
-.tm-burung--2 { top: 66%; width: 14%; }
-.hidup .tm-burung--1 { animation: taman-terbang 26s linear infinite; }
-.hidup .tm-burung--2 { animation: taman-terbang 34s linear 9s infinite; }
-@keyframes taman-terbang { 0% { opacity: 0; transform: translate(480px, 20px); } 8%, 90% { opacity: .9; } 100% { opacity: 0; transform: translate(-110px, -46px); } }
-
 /* sections */
 .tm-gugus { position: absolute; z-index: 0; top: 0; width: 38%; max-width: 175px;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%); mask-image: linear-gradient(to bottom, transparent, #000 9%); }
@@ -793,12 +751,7 @@ form .btn-pil { justify-self: center; }
 .penutup__kastil { bottom: 120px; } .penutup__bentang { height: 340px; }
 
 .teks, .cerita__isi, .alamat { font-weight: 400; }
-/* the opening page melts into the next one: no hard cut, a garland on the seam */
-.tm-hero-garland { position: absolute; z-index: 7; left: 50%; bottom: 6px; width: 108%; max-width: none; margin-left: -54%; }
-.js .tm-hero-garland { opacity: 0; }
-.dibuka .tm-hero-garland { animation: taman-pudar 2.4s var(--halus) 3.2s forwards; }
 .hero__kastil { -webkit-mask-image: linear-gradient(to top, transparent, #000 16%); mask-image: linear-gradient(to top, transparent, #000 16%); }
-.tm-hero-bawah { bottom: 0; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%); mask-image: linear-gradient(to bottom, transparent, #000 22%); }
 @media (max-width: 350px) { .sampul__isi { translate: 0 2vh; } .sampul__isi .eyebrow { letter-spacing: .16em; font-size: .6rem; } }
 
 /* the castle painting carries its own hills and trees */
@@ -825,17 +778,77 @@ form .btn-pil { justify-self: center; }
 .bagian { isolation: isolate; }
 .tm-gugus, .tm-topper, .tm-merak { animation: ayun-tm 5.5s ease-in-out infinite alternate; } .tm-gugus--kanan { animation-direction: alternate-reverse; } .tm-topper { transform-origin: 50% 0; }
 @keyframes ayun-tm { from { rotate: -2.4deg; } to { rotate: 2.6deg; } }
-.dibuka .tm-hero-gugus { animation: mekar 2.4s var(--mekar) 2.2s both, ayun-tm 5.5s ease-in-out 4.6s infinite alternate; }
-.dibuka .tm-hero-pohon { animation: taman-pudar 2.2s var(--halus) .3s forwards, ayun-tm 8s ease-in-out 2.5s infinite alternate; }
+
+/* =============================================================
+   Kastil: layered cover and opening page. Files: img/kastil/.
+   ============================================================= */
+/* cover: patterned paper, trees at both edges, an oval card, swans in the garland */
+.sampul { background: #d9ecd6 url("img/kastil/motif.webp") center top / 330px; overflow: hidden; perspective: none; transition: opacity 1s var(--halus) .65s; --kw: min(86vw, 55vh, 440px); --kw: min(86vw, 55svh, 440px); }
+.sampul img { max-width: none; pointer-events: none; user-select: none; }
+.ks-pohon { position: absolute; top: 0; height: 100%; width: auto; transition: transform 1.6s var(--halus); }
+.ks-pohon--kiri { left: min(0px, calc(17vw - 11.5vh)); transform-origin: 0 0; } .ks-pohon--kanan { right: min(0px, calc(17vw - 11.5vh)); transform-origin: 100% 0; }
+.ks-pohon { animation: ayun-pohon 8s ease-in-out infinite alternate; } .ks-pohon--kanan { animation-direction: alternate-reverse; }
+@keyframes ayun-pohon { from { rotate: -.7deg; } to { rotate: .9deg; } }
+.ks-kartu { position: absolute; z-index: 2; left: 50%; top: max(3.5%, calc((100% - var(--kw) * 1.725 - min(100vw, 50vh) * .26) / 2)); width: var(--kw); aspect-ratio: 760 / 1311; margin-left: calc(var(--kw) / -2); transition: transform 1.6s var(--halus), opacity 1s var(--halus) .2s; }
+.ks-oval { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ks-sudut { position: absolute; top: -5%; width: 58%; } .ks-sudut--kiri { left: -17%; transform-origin: 25% 25%; } .ks-sudut--kanan { right: -17%; transform-origin: 75% 25%; }
+.js .ks-sudut { animation: mekar 2s var(--mekar) .2s both, ayun-tm 5.5s ease-in-out 2.2s infinite alternate; }
+.sampul__isi, .sampul .sampul__isi { position: absolute; z-index: 3; inset: 0; width: auto; border: 0; border-image: none; padding: calc(var(--kw) * .34) 9% 0; text-align: center; }
+.sampul .eyebrow { font-size: calc(var(--kw) * .034); }
+.sampul .skrip--sampul { font-size: calc(var(--kw) * .148); line-height: 1.04; margin: calc(var(--kw) * .02) 0 0; }
+.sampul .sampul__tgl { font-size: max(.82rem, calc(var(--kw) * .046)); letter-spacing: .1em; margin: calc(var(--kw) * .03) 0 calc(var(--kw) * .04); }
+.sampul .kahatur { background: none; border: 0; padding: 0; margin: 0 0 calc(var(--kw) * .045); }
+.sampul .kahatur__lbl { font-size: max(.7rem, calc(var(--kw) * .037)); } .sampul .kahatur__nami { font-size: max(1.05rem, calc(var(--kw) * .062)); line-height: 1.25; text-wrap: balance; }
+.sampul .demo-note { display: none; }
+.ks-bawah { position: absolute; z-index: 4; left: 50%; bottom: 0; width: min(112vw, 74vh, 600px); translate: -50% 0; pointer-events: none; transition: transform 1.5s var(--halus); }
+.ks-garland { position: relative; width: 100%; margin-bottom: -5%; }
+.ks-angsa { position: absolute; left: 25%; bottom: 38%; width: 50%; animation: ngapung-angsa 5s ease-in-out infinite alternate; }
+@keyframes ngapung-angsa { from { transform: translateY(0) rotate(-.8deg); } to { transform: translateY(-7px) rotate(.8deg); } }
+/* opening: trees part like curtains, flowers sink, the card fades towards the guest */
+.sampul.is-open { opacity: 0; } .sampul.is-open .ks-pohon--kiri { transform: translateX(-75%); } .sampul.is-open .ks-pohon--kanan { transform: translateX(75%); }
+.sampul.is-open .ks-bawah { transform: translateY(70%); } .sampul.is-open .ks-kartu { transform: scale(1.12); opacity: 0; }
+
+/* opening page: sky, castle, garden, hanging leaves and garland, each its own layer */
+.hero { --hw: min(100vw, var(--lebar)); --hh: max(100vh, calc(var(--hw) * 1.86)); --hh: max(100svh, calc(var(--hw) * 1.86)); min-height: var(--hh); }
+.kh { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.kh-langit, .kh-bukit { -webkit-mask-image: linear-gradient(to top, transparent, #000 90px); mask-image: linear-gradient(to top, transparent, #000 90px); }
+.kh img { position: absolute; max-width: none; }
+.kh-langit { left: -4%; top: 0; width: 108%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.kh-kastil { left: 50%; bottom: calc(var(--hw) * .53); width: 50%; margin-left: -25%; }
+.kh-bukit { left: -6%; bottom: calc(var(--hw) * .06); width: 112%; }
+.kh-gantung { top: -8px; height: 74%; width: auto; } .kh-gantung--kiri { left: calc(var(--hw) * -.1); transform-origin: 0 0; } .kh-gantung--kanan { right: calc(var(--hw) * -.1); transform-origin: 100% 0; }
+.kh-garland { left: -5%; bottom: 14px; width: 110%; }
+.kh .halimun--1 { bottom: 42%; }
+.hero .hero__isi { position: relative; z-index: 3; padding: calc(var(--hh) * .03) 0 0; }
+.hero .pigura { --bw: min(calc(var(--hw) * .66), 310px); min-height: calc(var(--hh) - var(--hw) * .98); padding: calc(var(--bw) * .33) 14px calc(var(--bw) * .2); }
+.js .kh > img, .js .kh > .halimun { opacity: 0; }
+.dibuka .kh > .kh-langit { animation: kh-pudar 1.6s ease .1s forwards; } .dibuka .kh > .halimun { animation: kh-pudar 2s ease 1s forwards, halimun 18s ease-in-out infinite alternate; }
+.dibuka .kh > .kh-kastil { animation: kh-naik 2.4s var(--halus) .5s both; }
+.dibuka .kh > .kh-bukit { animation: kh-naik 2.4s var(--halus) .8s both; }
+.dibuka .kh > .kh-gantung { animation: kh-turun 2.4s var(--halus) .5s both, ayun-pohon 7s ease-in-out 2.9s infinite alternate; } .dibuka .kh > .kh-gantung--kanan { animation-direction: normal, alternate-reverse; }
+.dibuka .kh > .kh-garland { animation: kh-naik 2.4s var(--halus) 1.5s both, ngambang 5s ease-in-out 4s infinite alternate; }
+@keyframes kh-pudar { to { opacity: 1; } }
+@keyframes kh-naik { from { opacity: 0; transform: translateY(46px); } to { opacity: 1; transform: none; } }
+@keyframes kh-turun { from { opacity: 0; transform: translateY(-46px); } to { opacity: 1; transform: none; } }
+/* small bird: three wing poses, played down and up */
+.kh-burung { position: absolute; z-index: 5; left: 0; top: 17vh; width: 44px; height: 44px; opacity: 0; pointer-events: none; }
+.kh-burung i { display: block; width: 100%; height: 100%; background: url("img/kastil/burung.webp") 0 0 / 400% 100%; animation: sayap .52s steps(4) infinite; }
+@keyframes sayap { to { background-position: 133.333% 0; } }
+.kh-burung--s1 { animation: burung-lintas 17s linear 1.5s infinite; } .kh-burung--s2 { width: 30px; height: 30px; animation: burung-balik 21s linear 6s infinite; }
+.dibuka .kh-burung--1 { animation: burung-lintas 19s linear 3s infinite; } .dibuka .kh-burung--2 { width: 32px; height: 32px; animation: burung-balik 23s linear 8s infinite; }
+@keyframes burung-lintas { 0% { opacity: 0; transform: translate(-50px, 52vh); } 5% { opacity: 1; } 25% { transform: translate(90px, 43vh); } 45% { transform: translate(200px, 47vh); } 60% { opacity: 1; } 70% { opacity: 0; transform: translate(480px, 34vh); } 100% { opacity: 0; transform: translate(480px, 34vh); } }
+@keyframes burung-balik { 0% { opacity: 0; transform: translate(480px, 40vh) scaleX(-1); } 5% { opacity: 1; } 30% { transform: translate(260px, 48vh) scaleX(-1); } 50% { transform: translate(130px, 41vh) scaleX(-1); } 65% { opacity: 1; } 75% { opacity: 0; transform: translate(-60px, 47vh) scaleX(-1); } 100% { opacity: 0; transform: translate(-60px, 47vh) scaleX(-1); } }
+.hero.jeda .kh *, .sampul.is-open .kh-burung i { animation-play-state: paused; }
 
 /* "Reduce Motion" phones: nothing zooms, flips or slides; soft fades and a gentle sway remain */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .dibuka .hero__kastil { animation-delay: .05s; } .dibuka .pigura::before { animation-delay: .1s; } .dibuka .hero-a { animation-delay: calc(var(--t) - .9s); }
-  .sampul__buku { transition: opacity 1s ease; } .sampul.is-open .sampul__buku { transform: none; opacity: 0; }
+  .ks-pohon.ks-pohon, .ks-bawah.ks-bawah, .ks-kartu.ks-kartu { transform: none !important; }
+  .dibuka .pigura::before { animation-delay: .1s; } .dibuka .hero-a { animation-delay: calc(var(--t) - .9s); }
   .js .reveal.reveal.reveal, .js .lembar.lembar.lembar { transform: none; transition: opacity 1.2s ease var(--tunda, 0s); }
   .tanaman--kiri { transform: translateX(var(--luar)); } .tanaman--kanan { transform: translateX(calc(var(--luar) * -1)); }
   .lembar-foto, .lembar-foto.dibalik { transform: none; transition: opacity .8s ease; }
+  @keyframes kh-naik { from { opacity: 0; } to { opacity: 1; } } @keyframes kh-turun { from { opacity: 0; } to { opacity: 1; } }
   @keyframes naek { from { opacity: 0; translate: 0 0; scale: 1; } to { opacity: 1; translate: 0 0; scale: 1; } }
   @keyframes nami-asup { from { opacity: 0; } to { opacity: 1; } } @keyframes pigura-asup { from { opacity: 0; } to { opacity: 1; } }
   @keyframes muncul { from { opacity: 0; translate: 0 0; } to { opacity: 1; translate: 0 0; } } @keyframes tempel { from { opacity: 0; translate: 0 0; scale: 1; } to { opacity: 1; translate: 0 0; scale: 1; } }

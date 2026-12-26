@@ -119,7 +119,7 @@
     '<path d="M0 -3 C-1 -6 -3 -7 -4 -8 M0 -3 C1 -6 3 -7 4 -8" stroke="#3f5131" stroke-width=".6" fill="none"/>';
   const GRAD = '<defs><linearGradient id="kkp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbc4cd"/><stop offset="1" stop-color="#d4425b"/></linearGradient></defs>';
   $$(".kukupu-kukupu").forEach((box) => {
-    [{ x: 66, y: 24, d: 0 }, { x: 18, y: 62, d: -4 }, { x: 80, y: 70, d: -8 }].forEach((k, i) => {
+    [{ x: 86, y: 30, d: 0 }, { x: 18, y: 62, d: -4 }, { x: 80, y: 70, d: -8 }].forEach((k, i) => {
       const b = document.createElement("i"); b.className = "kukupu kukupu--" + (i + 1);
       b.style.left = k.x + "%"; b.style.top = k.y + "%"; b.style.animationDelay = k.d + "s";
       b.appendChild(svg("-14 -10 28 22", (i ? "" : GRAD) + KUKUPU)); box.appendChild(b);
