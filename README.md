@@ -7,7 +7,7 @@ Undangan pernikahan bergaya tradisional Sunda: siger, mega mendung, aksara Sunda
 | File | Fungsi |
 |---|---|
 | `index.html` | Halaman undangan untuk tamu |
-| `opsi-2.html`, `opsi-3.html`, `opsi-4.html` | Desain alternatif (Pasundan Vintage, Album Kenangan, Vintage Botanica). Bandingkan di `pilih.html` |
+| `opsi-1.html`, `opsi-2.html`, `opsi-4.html` | Desain alternatif (Cat Air Matcha, Pasundan Vintage, Vintage Botanica); `index.html` adalah desain terpilih. Bandingkan di `pilih.html` |
 | `admin.html` | Dasbor admin: daftar tamu, link pribadi, statistik RSVP, moderasi ucapan, check-in QR |
 | `config.js` | **Semua data acara**: nama, tanggal, lokasi, rekening, musik, dll. |
 | `apps-script/Code.gs` | Backend gratis (Google Sheets) |
